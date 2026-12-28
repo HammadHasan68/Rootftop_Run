@@ -556,7 +556,7 @@ document.addEventListener("visibilitychange", () => {
 window.addEventListener("resize", fitCanvas);
 
 async function createShareQr(): Promise<void> {
-  const qrCanvas = getElement<HTMLCanvasElement>("qr-code");
+  const qrImage = getElement<HTMLImageElement>("qr-code");
   const urlLabel = getElement<HTMLElement>("share-url");
   let url = window.location.href;
   if (import.meta.env.VITE_DEV_NETWORK_URL && ["localhost", "127.0.0.1"].includes(window.location.hostname)) {
@@ -565,7 +565,7 @@ async function createShareQr(): Promise<void> {
   }
   urlLabel.textContent = url.length > 35 ? `${url.slice(0, 32)}…` : url;
   try {
-    await QRCode.toCanvas(qrCanvas, url, { width: 216, margin: 2, errorCorrectionLevel: "M", color: { dark: "#20223c", light: "#fffaf0" } });
+    qrImage.src = await QRCode.toDataURL(url, { width: 512, margin: 4, errorCorrectionLevel: "H", color: { dark: "#20223c", light: "#fffaf0" } });
   } catch {
     urlLabel.textContent = "QR unavailable — use the address bar link.";
   }

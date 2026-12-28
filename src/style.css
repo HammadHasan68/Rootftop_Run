@@ -105,7 +105,7 @@ h1 em { color: #ff6b69; font-style: normal; }
 .share-card h2 { margin: 0 0 8px; font: 700 23px ui-rounded, "Trebuchet MS", sans-serif; letter-spacing: -.04em; }
 .share-copy { margin-bottom: 17px; color: #c7c5d5; font-size: 12px; line-height: 1.55; }
 .qr-frame { display: grid; width: 100%; min-width: 0; place-items: center; overflow: hidden; padding: clamp(6px, 3vw, 10px); border-radius: 14px; background: #fffaf0; }
-#qr-code { display: block; width: 100%; max-width: 216px; height: auto; aspect-ratio: 1; image-rendering: pixelated; }
+#qr-code { display: block; width: min(100%, 216px); min-width: 0; max-width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; image-rendering: pixelated; }
 .share-url { overflow: hidden; margin: 12px 0 8px; color: #8fe3c0; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
 .share-note { margin: 0; color: #aaaabd; font-size: 10px; line-height: 1.45; }
 
