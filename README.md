@@ -25,9 +25,10 @@ The included `vercel.json` sets the Vite build and static output directory. No e
 ## Controls
 
 - Tap **Tap to Run** to start.
-- Swipe left or right across the playfield to change lanes.
+- Swipe left or right to change lanes, up to jump gaps, and down to slide under banners.
+- Tap the **Jump** and **Slide** buttons at the bottom for dedicated one-handed move controls.
 - Tap the pause button in the top right; tap the overlay or **Back to It** to resume.
-- On desktop, use Left/Right or A/D. Escape pauses or resumes.
+- On desktop, use Left/Right or A/D to change lanes, Up/Space/W to jump, Down/Shift/S to slide, and Escape to pause/resume.
 
 The game stores only a local best score in browser storage. Audio cues are synthesized locally and are optional to the game loop. No account, analytics, ad, purchase, or network gameplay service is used.
 

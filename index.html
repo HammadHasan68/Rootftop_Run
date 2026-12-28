@@ -10,18 +10,22 @@
   <body>
     <main class="page">
       <section class="game-shell" aria-label="Pocket Panic Rooftop Run game">
-        <canvas id="game" aria-label="Game scene. Swipe left or right to change rooftop lanes."></canvas>
+        <canvas id="game" aria-label="Game scene. Swipe to switch lanes, jump gaps, and slide under signs."></canvas>
         <header class="hud" id="hud" hidden>
           <div class="stat"><span class="stat-label">TIME</span><strong id="time">38</strong></div>
           <div class="stat stat-center"><span id="parcel-count">PARCELS&nbsp; 00</span><strong id="score">SCORE&nbsp; 0000</strong></div>
           <button class="pause-button" id="pause-button" type="button" aria-label="Pause game"><span></span><span></span></button>
         </header>
+        <div class="action-controls" id="action-controls" hidden aria-label="Courier moves">
+          <button class="action-button jump-button" id="jump-button" type="button" aria-label="Jump over a gap"><span aria-hidden="true">↗</span><small>JUMP</small></button>
+          <button class="action-button slide-button" id="slide-button" type="button" aria-label="Slide under a low sign"><span aria-hidden="true">⇢</span><small>SLIDE</small></button>
+        </div>
 
         <section class="overlay title-overlay" id="title-overlay">
-          <div class="title-copy"><p class="eyebrow">A POCKET-SIZED DASH</p><h1>POCKET<br /><em>PANIC!</em></h1><p class="game-subtitle">ROOFTOP RUN</p></div>
+          <div class="title-copy"><p class="eyebrow">A POCKET-SIZED DASH</p><h1>POCKET<br /><em>PANIC!</em></h1><p class="game-subtitle">ROOFTOP RUN</p><p class="title-tagline">Dodge. Leap. Deliver.</p></div>
           <div class="hero-courier" aria-hidden="true"><span class="hero-pack"></span><span class="hero-head"><i></i></span><span class="hero-body"></span><span class="hero-leg leg-one"></span><span class="hero-leg leg-two"></span></div>
           <button class="primary-button" id="start-button" type="button">TAP TO RUN <span aria-hidden="true">↗</span></button>
-          <p class="how-to">Swipe left or right to dodge and collect</p>
+          <p class="how-to">Swipe sideways to switch lanes<br /><b>↑ jump gaps &nbsp;·&nbsp; ↓ slide under signs</b></p>
         </section>
 
         <section class="overlay result-overlay" id="result-overlay" hidden>

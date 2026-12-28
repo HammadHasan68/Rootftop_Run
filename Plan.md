@@ -26,17 +26,18 @@ Create a fun, thrilling mobile arcade game people can pick up quickly and enjoy 
 ## 2. Core game loop
 
 1. Start from a simple title screen.
-2. Swipe left or right to move the courier across three rooftop lanes.
-3. Read the upcoming hazard and choose a safe lane.
+2. Swipe left/right to move between three lanes; swipe up to jump or down to slide.
+3. Read the upcoming hazard and pick the right response: dodge rooftop gear, jump gaps, or slide under signs.
 4. Collect parcels and optional bonus items.
 5. Reach extraction before the countdown ends, or finish the run after being caught by a hazard.
 6. Review score and parcel count, then retry or return to title.
 
 ## 3. Controls and game rules
 
-- Horizontal drag moves one lane per deliberate gesture. Keyboard left/right (and A/D) supports editor play.
+- Horizontal swipe moves one lane per deliberate gesture; up jumps and down slides. Large on-screen jump/slide buttons are available throughout a run.
+- Keyboard: left/right or A/D to change lanes, up/space/W to jump, down/shift/S to slide, Escape to pause.
 - Three lanes are the primary decision space. Movement should be quick but never teleport in a way that obscures the route.
-- Hazards are previewed and use distinct silhouettes. Initial hazards: rooftop vent, gap, and swinging/moving sign.
+- Hazards use distinct silhouettes and labels: vents and water tanks are dodged, gaps are jumped, and low banners are slid under.
 - Parcels increase score and show immediate pickup feedback.
 - Hits use a short stun/recovery and grace window; repeated unavoidable damage is not allowed.
 - The run ends at extraction or when the timer/health rule says it ends. Choose one clear failure rule for the first playable and keep it consistent in HUD and result copy.
@@ -47,16 +48,16 @@ Create a fun, thrilling mobile arcade game people can pick up quickly and enjoy 
 ### Prototype (in progress)
 
 - Vite + TypeScript project shell, portrait layout, and original procedural placeholder visuals.
-- Three-lane steering, one hazard type, parcel pickups, score/timer, pause, result, and retry.
-- Keyboard development controls and one-finger pointer/touch controls.
+- Three-lane steering, four hazard types, parcel pickups, jump/slide moves, score/timer, pause, result, and retry.
+- Desktop keyboard controls plus mobile swipes and large jump/slide buttons.
 - No external art or audio dependency, so the prototype can run without asset setup.
 
 ### First playable
 
-- One courier with run, lane-change, vault, hit, and finish feedback.
+- One courier with run, lane-change, jump, slide, hit, and finish feedback.
 - One complete rooftop environment from reusable modular segments.
-- Three clear hazards, parcel pickups, countdown, collision recovery, and extraction/failure result.
-- Touch drag control, optional accessible button control, pause, safe-area-aware HUD, settings, and local best score.
+- Four clear hazards, parcel pickups, countdown, collision feedback, and extraction/failure result.
+- Touch swipes and dedicated move buttons, pause, safe-area-aware HUD, settings, and local best score.
 - Basic sound cues and vibration only when they add value; all optional.
 
 ### Later, only after first playable is fun

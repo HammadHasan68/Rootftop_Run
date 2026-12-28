@@ -14,8 +14,8 @@ The first goal is a satisfying offline core loop. Do not add accounts, network r
 - Hosting: Vercel static deployment. The same build must run locally and in a mobile browser.
 - Targets: current mobile Safari and Chrome; desktop browsers support development and playtesting.
 - Orientation: portrait. Design against a 9:16 logical canvas and adapt to taller or wider phones.
-- Initial input: one-finger horizontal swipe and keyboard lane controls for desktop development.
-- Visual direction: original, bright rooftop city at golden hour; chunky silhouettes, warm highlights, cool shadows, playful courier animation.
+- Initial input: one-finger horizontal/vertical swipes, on-screen jump and slide buttons, and keyboard controls for desktop.
+- Visual direction: layered golden-hour rooftop city, parallax skyline, chunky silhouettes, warm rim light, expressive courier animation, and high-contrast hazard shapes.
 - First release direction: offline play, local progress, no ads or purchases.
 
 If a later change conflicts with one of these, update this section and `Plan.md` together so the project has one clear direction.
@@ -33,8 +33,10 @@ If a later change conflicts with one of these, update this section and `Plan.md`
 ## Gameplay and input
 
 - The route has three lanes. Horizontal gestures move one lane at a time; clamp movement at the outer lanes.
+- Vertical swipe up jumps gaps; vertical swipe down slides beneath low signs. Jump and slide also have separate large on-screen buttons.
+- Vents and tanks require a lane change. Gaps require a jump; low banners require a slide. Preview each hazard early and label its action cue.
 - Inputs should work with one pointer. Avoid requiring simultaneous taps and drags.
-- Keyboard controls are for editor play and must not become the only working controls.
+- Keyboard controls: left/right or A/D to switch lanes, up/space/W to jump, down/shift/S to slide, and Escape to pause.
 - Make movement, collision, scoring, and run-state decisions deterministic where practical. Keep gameplay tuning in named constants or a shared configuration resource.
 - Clearly distinguish hazard outcomes from missed pickups. Use more than color to identify game objects.
 - Support pause, resume, restart, and app interruption in every active gameplay state.
