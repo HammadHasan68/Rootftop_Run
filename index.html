@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#181a30" />
+    <meta name="description" content="A fast, cheerful rooftop courier arcade game. Swipe, dodge, and deliver!" />
+    <title>Pocket Panic — Rooftop Run</title>
+  </head>
+  <body>
+    <main class="page">
+      <section class="game-shell" aria-label="Pocket Panic Rooftop Run game">
+        <canvas id="game" aria-label="Game scene. Swipe left or right to change rooftop lanes."></canvas>
+        <header class="hud" id="hud" hidden>
+          <div class="stat"><span class="stat-label">TIME</span><strong id="time">38</strong></div>
+          <div class="stat stat-center"><span id="parcel-count">PARCELS&nbsp; 00</span><strong id="score">SCORE&nbsp; 0000</strong></div>
+          <button class="pause-button" id="pause-button" type="button" aria-label="Pause game"><span></span><span></span></button>
+        </header>
+
+        <section class="overlay title-overlay" id="title-overlay">
+          <div class="title-copy"><p class="eyebrow">A POCKET-SIZED DASH</p><h1>POCKET<br /><em>PANIC!</em></h1><p class="game-subtitle">ROOFTOP RUN</p></div>
+          <div class="hero-courier" aria-hidden="true"><span class="hero-pack"></span><span class="hero-head"><i></i></span><span class="hero-body"></span><span class="hero-leg leg-one"></span><span class="hero-leg leg-two"></span></div>
+          <button class="primary-button" id="start-button" type="button">TAP TO RUN <span aria-hidden="true">↗</span></button>
+          <p class="how-to">Swipe left or right to dodge and collect</p>
+        </section>
+
+        <section class="overlay result-overlay" id="result-overlay" hidden>
+          <div class="result-card">
+            <p class="eyebrow" id="result-eyebrow">DELIVERY REPORT</p>
+            <h2 id="result-title">NICE WORK!</h2>
+            <p class="result-message" id="result-message">You made the drop!</p>
+            <div class="result-stats"><div><span>SCORE</span><strong id="result-score">0000</strong></div><div><span>BEST</span><strong id="best-score">0000</strong></div><div><span>PARCELS</span><strong id="result-parcels">00</strong></div></div>
+            <button class="primary-button" id="retry-button" type="button">RUN AGAIN <span aria-hidden="true">↻</span></button>
+          </div>
+        </section>
+
+        <div class="pause-shade" id="pause-shade" hidden>
+          <div class="pause-card"><p class="eyebrow">CATCH YOUR BREATH</p><h2>PAUSED</h2><button class="primary-button" id="resume-button" type="button">BACK TO IT <span aria-hidden="true">→</span></button><p class="pause-hint">Tap the screen to resume</p></div>
+        </div>
+      </section>
+
+      <aside class="share-card" id="share-card" aria-label="Open this game on your phone">
+        <div class="share-icon" aria-hidden="true">▦</div>
+        <p class="eyebrow">TAKE IT WITH YOU</p>
+        <h2>Scan &amp; sprint</h2>
+        <p class="share-copy">Open this game on your phone and play with a swipe.</p>
+        <div class="qr-frame"><canvas id="qr-code" width="216" height="216" aria-label="QR code for this game"></canvas></div>
+        <p class="share-url" id="share-url">Preparing game link…</p>
+        <p class="share-note">Local QR works on the same Wi-Fi. Deploy to Vercel to play from anywhere.</p>
+      </aside>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

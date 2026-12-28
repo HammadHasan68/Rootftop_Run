@@ -1,0 +1,40 @@
+# Pocket Panic — Rooftop Run
+
+A portrait, swipe-first mobile arcade game built with TypeScript, HTML Canvas, CSS, and Vite. It deploys as a static site to Vercel and runs in mobile Safari and Chrome.
+
+## Run locally
+
+Requires Node.js 20 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+Run the dev server, then scan the QR shown beside the game. It automatically uses your computer's local network address when the desktop page is open at `localhost`. Keep your phone and computer on the same Wi-Fi. If the scan still does not connect, use the `Network` URL printed by Vite in the terminal and allow Node.js through Windows Firewall on private networks. A public Vercel deployment gives you a QR code that works away from your local network.
+
+## Deploy to Vercel
+
+1. Push this folder to a Git repository.
+2. Import the repository in Vercel.
+3. Keep the detected Vite settings, or use build command `npm run build` and output directory `dist`.
+4. Open the deployed URL. The desktop QR panel updates to encode that public URL; scan it with a phone camera.
+
+The included `vercel.json` sets the Vite build and static output directory. No environment variables or backend are needed.
+
+## Controls
+
+- Tap **Tap to Run** to start.
+- Swipe left or right across the playfield to change lanes.
+- Tap the pause button in the top right; tap the overlay or **Back to It** to resume.
+- On desktop, use Left/Right or A/D. Escape pauses or resumes.
+
+The game stores only a local best score in browser storage. Audio cues are synthesized locally and are optional to the game loop. No account, analytics, ad, purchase, or network gameplay service is used.
+
+## Project files
+
+- `src/main.ts` — game loop, rendering, controls, storage, and QR generation.
+- `src/style.css` — responsive mobile and desktop presentation.
+- `index.html` — accessible app shell and overlays.
+- `vercel.json` — static Vercel configuration.
+- `AGENTS.md` and `Plan.md` — project standards and development milestones.
