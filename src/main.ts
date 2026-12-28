@@ -6,6 +6,7 @@ const HEIGHT = 844;
 const LANES = [112, 195, 278] as const;
 const PLAYER_Y = 666;
 const DURATION = 38;
+const HAZARD_TYPES: HazardKind[] = ["vent", "gap", "banner", "tank"];
 const palette = {
   ink: "#20223c", night: "#242749", roof: "#3d4263", roofLight: "#535978",
   gold: "#ffca67", coral: "#ff6b69", mint: "#8fe3c0", cream: "#fff2d5", lilac: "#c6c9dd",
@@ -31,6 +32,7 @@ const ui = {
   resultParcels: getElement<HTMLElement>("result-parcels"), bestScore: getElement<HTMLElement>("best-score"),
   controls: getElement<HTMLElement>("action-controls"), jumpButton: getElement<HTMLButtonElement>("jump-button"),
   slideButton: getElement<HTMLButtonElement>("slide-button"),
+  musicButton: getElement<HTMLButtonElement>("music-button"), titleMusicButton: getElement<HTMLButtonElement>("title-music-button"),
 };
 
 let state: State = "title";
@@ -42,6 +44,7 @@ let parcels = 0;
 let spawnClock = 0;
 let roofScroll = 0;
 let entities: Entity[] = [];
+let hazardBag: HazardKind[] = [];
 let particles: Particle[] = [];
 let pointerStart: { x: number; y: number } | null = null;
 let activeMove: Move = null;
@@ -49,6 +52,13 @@ let moveTime = 0;
 let bestScore = readBestScore();
 let previousFrame = 0;
 let audioContext: AudioContext | null = null;
+let musicEnabled = readMusicSetting();
+let musicTimer: number | null = null;
+let musicBus: GainNode | null = null;
+let musicNextTime = 0;
+let musicStep = 0;
+const musicMelody = [659, 0, 784, 523, 988, 0, 784, 698, 659, 523, 587, 0, 784, 659, 523, 392];
+const musicBass = [131, 0, 196, 0, 147, 0, 220, 0, 131, 0, 196, 0, 174, 0, 220, 0];
 
 function getElement<T extends HTMLElement>(id: string): T {
   const element = document.getElementById(id);
@@ -128,8 +138,14 @@ function update(delta: number): void {
 function spawnRow(): void {
   const hazardLane = Math.floor(Math.random() * 3);
   const parcelLane = (hazardLane + 1 + Math.floor(Math.random() * 2)) % 3;
-  const hazards: HazardKind[] = ["vent", "gap", "banner", "tank"];
-  entities.push({ kind: hazards[Math.floor(Math.random() * hazards.length)], lane: hazardLane, y: 112, taken: false });
+  if (hazardBag.length === 0) {
+    hazardBag = [...HAZARD_TYPES];
+    for (let i = hazardBag.length - 1; i > 0; i--) {
+      const swapIndex = Math.floor(Math.random() * (i + 1));
+      [hazardBag[i], hazardBag[swapIndex]] = [hazardBag[swapIndex], hazardBag[i]];
+    }
+  }
+  entities.push({ kind: hazardBag.pop()!, lane: hazardLane, y: 112, taken: false });
   entities.push({ kind: "parcel", lane: parcelLane, y: 112, taken: false });
 }
 
@@ -143,6 +159,7 @@ function startRun(): void {
   spawnClock = 0.55;
   roofScroll = 0;
   entities = [];
+  hazardBag = [];
   particles = [];
   activeMove = null;
   moveTime = 0;
@@ -154,11 +171,13 @@ function startRun(): void {
   ui.jumpButton.classList.remove("is-active");
   ui.slideButton.classList.remove("is-active");
   syncHud();
+  startMusic();
   playTone(460, 0.09, "triangle");
 }
 
 function endRun(message: string, complete: boolean): void {
   state = complete ? "complete" : "gameover";
+  stopMusic();
   bestScore = Math.max(bestScore, score);
   saveBestScore(bestScore);
   ui.hud.hidden = true;
@@ -179,6 +198,8 @@ function setPaused(paused: boolean): void {
   ui.pause.hidden = !paused;
   ui.hud.hidden = paused;
   ui.controls.hidden = paused;
+  if (paused) stopMusic();
+  else startMusic();
 }
 
 function moveLane(direction: number): void {
@@ -408,6 +429,91 @@ function saveBestScore(value: number): void {
   catch { /* Private browsing may block storage; the current run remains playable. */ }
 }
 
+function readMusicSetting(): boolean {
+  try { return localStorage.getItem("pocket-panic-music") !== "off"; }
+  catch { return true; }
+}
+
+function saveMusicSetting(): void {
+  try { localStorage.setItem("pocket-panic-music", musicEnabled ? "on" : "off"); }
+  catch { /* Audio preference is still honored for this page when storage is blocked. */ }
+}
+
+function syncMusicButtons(): void {
+  for (const button of [ui.musicButton, ui.titleMusicButton]) {
+    button.classList.toggle("is-muted", !musicEnabled);
+    button.setAttribute("aria-pressed", String(musicEnabled));
+    button.setAttribute("aria-label", musicEnabled ? "Mute background music" : "Play background music");
+    button.querySelector("span")!.textContent = musicEnabled ? "♫" : "×";
+  }
+}
+
+function toggleMusic(): void {
+  musicEnabled = !musicEnabled;
+  saveMusicSetting();
+  syncMusicButtons();
+  if (!musicEnabled) stopMusic();
+  else if (state === "running") startMusic();
+}
+
+function startMusic(): void {
+  if (!musicEnabled || musicTimer !== null) return;
+  try {
+    audioContext ??= new AudioContext();
+    if (audioContext.state === "suspended") void audioContext.resume();
+    musicBus = audioContext.createGain();
+    musicBus.gain.value = 0.15;
+    musicBus.connect(audioContext.destination);
+    musicNextTime = audioContext.currentTime + 0.06;
+    musicStep = 0;
+    musicTimer = window.setInterval(() => {
+      if (!audioContext || !musicBus) return;
+      const stepLength = 0.205;
+      while (musicNextTime < audioContext.currentTime + 0.18) {
+        const step = musicStep % musicMelody.length;
+        const melodyNote = musicMelody[step];
+        if (melodyNote > 0) scheduleMusicNote(melodyNote, musicNextTime, 0.13, 0.16, "triangle");
+        if (musicBass[step] > 0) scheduleMusicNote(musicBass[step], musicNextTime, 0.1, 0.24, "sine");
+        if (step === 0 || step === 8) scheduleMusicNote(94, musicNextTime, 0.055, 0.08, "sine", 62);
+        if (step === 4 || step === 12) scheduleMusicNote(1240, musicNextTime, 0.025, 0.035, "square", 720);
+        musicNextTime += stepLength;
+        musicStep++;
+      }
+    }, 70);
+  } catch { /* The run stays playable when browser audio is unavailable. */ }
+}
+
+function scheduleMusicNote(frequency: number, at: number, volume: number, duration: number, wave: OscillatorType, endFrequency?: number): void {
+  if (!audioContext || !musicBus) return;
+  const oscillator = audioContext.createOscillator();
+  const envelope = audioContext.createGain();
+  oscillator.type = wave;
+  oscillator.frequency.setValueAtTime(frequency, at);
+  if (endFrequency) oscillator.frequency.exponentialRampToValueAtTime(endFrequency, at + duration);
+  envelope.gain.setValueAtTime(0.0001, at);
+  envelope.gain.exponentialRampToValueAtTime(volume, at + 0.012);
+  envelope.gain.exponentialRampToValueAtTime(0.0001, at + duration);
+  oscillator.connect(envelope).connect(musicBus);
+  oscillator.start(at);
+  oscillator.stop(at + duration + 0.02);
+}
+
+function stopMusic(): void {
+  if (musicTimer !== null) {
+    window.clearInterval(musicTimer);
+    musicTimer = null;
+  }
+  if (musicBus && audioContext) {
+    const bus = musicBus;
+    musicBus = null;
+    try {
+      bus.gain.setTargetAtTime(0, audioContext.currentTime, 0.035);
+      window.setTimeout(() => bus.disconnect(), 160);
+    } catch { bus.disconnect(); }
+  }
+  musicStep = 0;
+}
+
 function onPointerDown(event: PointerEvent): void {
   pointerStart = { x: event.clientX, y: event.clientY };
   canvas.setPointerCapture(event.pointerId);
@@ -430,6 +536,8 @@ getElement<HTMLButtonElement>("start-button").addEventListener("click", startRun
 getElement<HTMLButtonElement>("retry-button").addEventListener("click", startRun);
 getElement<HTMLButtonElement>("pause-button").addEventListener("click", () => setPaused(true));
 getElement<HTMLButtonElement>("resume-button").addEventListener("click", () => setPaused(false));
+ui.musicButton.addEventListener("click", toggleMusic);
+ui.titleMusicButton.addEventListener("click", toggleMusic);
 getElement<HTMLElement>("pause-shade").addEventListener("click", (event) => {
   if (event.target === ui.pause) setPaused(false);
 });
@@ -464,5 +572,6 @@ async function createShareQr(): Promise<void> {
 }
 
 fitCanvas();
+syncMusicButtons();
 void createShareQr();
 requestAnimationFrame(frame);

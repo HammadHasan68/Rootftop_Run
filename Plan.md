@@ -47,9 +47,10 @@ Create a fun, thrilling mobile arcade game people can pick up quickly and enjoy 
 
 ### Prototype (in progress)
 
-- Vite + TypeScript project shell, portrait layout, and original procedural placeholder visuals.
-- Three-lane steering, four hazard types, parcel pickups, jump/slide moves, score/timer, pause, result, and retry.
+- Vite + TypeScript project shell, responsive portrait layout, and layered original procedural rooftop visuals.
+- Three-lane steering, shuffled cycles of four hazard types, parcel pickups, jump/slide moves, score/timer, pause, result, and retry.
 - Desktop keyboard controls plus mobile swipes and large jump/slide buttons.
+- Original synthesized arcade music with a visible mute toggle and saved preference.
 - No external art or audio dependency, so the prototype can run without asset setup.
 
 ### First playable
@@ -162,8 +163,10 @@ Create a fun, thrilling mobile arcade game people can pick up quickly and enjoy 
 - [x] Define the concept and mobile design direction.
 - [x] Establish contributor guidance and milestone plan.
 - [x] Build the initial TypeScript web game and Vercel configuration.
+- [x] Add jump/slide controls, four randomized hazards, and responsive result/QR layouts.
+- [x] Add an original, muteable synthesized music loop.
 - [x] Install dependencies and verify the production build (`npm run build` passes; output is generated in `dist/`).
-- [ ] Tune touch steering and hazard readability in a phone-shaped viewport.
-- [ ] Expand to the first playable loop after movement feedback.
+- [ ] Check the revised UI on physical phones with short and tall screens.
+- [ ] Tune hazard timing and touch sensitivity from phone play sessions.
 
-The first development task is the playable grey-box run: a courier marker, three lanes, a hazard, parcels, score, timer, pause, end state, and retry. Do not start a large art pass until that loop is fun.
+The current build is an early playable slice. Physical-device layout and audio checks are still needed before calling it release-ready.

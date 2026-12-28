@@ -57,7 +57,7 @@ If a later change conflicts with one of these, update this section and `Plan.md`
 - Use modular rooftop pieces that keep the playable route visually distinct from the distant city.
 - Keep effects readable and lightweight. Reduce background detail before reducing gameplay clarity.
 - Use original or properly licensed art, fonts, and audio. Track creator/source, license, attribution requirements, and any modifications in an asset manifest.
-- Audio must be optional and must not be the only way to detect a hazard or understand an outcome. Keep music and effects independently controllable.
+- Audio must be optional and must not be the only way to detect a hazard or understand an outcome. The background loop must have a visible mute toggle and stop while paused.
 
 ## Accessibility and comfort
 

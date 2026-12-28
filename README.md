@@ -29,6 +29,7 @@ The included `vercel.json` sets the Vite build and static output directory. No e
 - Tap the **Jump** and **Slide** buttons at the bottom for dedicated one-handed move controls.
 - Tap the pause button in the top right; tap the overlay or **Back to It** to resume.
 - On desktop, use Left/Right or A/D to change lanes, Up/Space/W to jump, Down/Shift/S to slide, and Escape to pause/resume.
+- A playful original synth loop plays during a run. Tap the music-note button in the title or HUD to mute/unmute it; your choice is saved on the device.
 
 The game stores only a local best score in browser storage. Audio cues are synthesized locally and are optional to the game loop. No account, analytics, ad, purchase, or network gameplay service is used.
 
