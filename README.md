@@ -2,6 +2,10 @@
 
 A portrait, swipe-first mobile arcade game built with TypeScript, HTML Canvas, CSS, and Vite. It deploys as a static site to Vercel and runs in mobile Safari and Chrome.
 
+## Visual direction
+
+The game uses original, procedural 2.5D sunset artwork drawn in Canvas2D. Layered city silhouettes, rooftop details, animated laundry, clouds, birds, glowing parcel pickups, and a larger courier keep the scene lively while preserving the readable three-lane track. Courier poses animate for idle, running, jump, slide, near miss, and hit. There are no downloaded sprite assets or extra runtime dependencies. Canvas rendering and gameplay remain in `src/main.ts`; responsive HUD, touch controls, overlays, and the title courier are in `src/style.css` and `index.html`.
+
 ## Run locally
 
 Requires Node.js 20 or newer.
